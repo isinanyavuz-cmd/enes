@@ -60,7 +60,7 @@ function finish() {
     moves+' hamlede tüm çiftleri buldun!<br>En iyi sonucun '+best+' hamle.' :
     (isFast ? seconds+' saniyede bitirdin.<br>' : '')+total+' sorudan '+score+' tanesini ilk denemede bildin.<br>En iyi sonucun '+best+' yıldız.';
   board.innerHTML=`<div class="result"><div class="cup">🏆</div><h2>Tebrikler, Enes!</h2><p>${summary}</p>
-    <div class="actions"><button class="primary">${icon('again')}Tekrar Oyna</button><a href="../index.html">Diğer Oyunlar</a></div></div>`;
+    <div class="actions"><button class="primary">${icon('again')}Tekrar Oyna</button><a href="../gezegen.html">Diğer Oyunlar</a></div></div>`;
   $('.result button').onclick=begin;
 }
 function advance() {

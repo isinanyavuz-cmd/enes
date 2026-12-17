@@ -1,38 +1,54 @@
 <!doctype html>
 <html lang="tr">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enes'in Oyun Gezegeni</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enes’in Oyun Dünyası</title>
 <link rel="icon" href="assets/logo.svg">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/ortak.js"></script>
-<script defer src="assets/anasayfa.js"></script>
-</head>
-<body>
-<header><div class="wrap header">
-  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Oyun&nbsp;<span>Gezegeni</span></a>
-  <div class="tools">
-    <button id="favorites" aria-label="Favorilerim" aria-pressed="false"><span data-icon="heart"></span>Favorilerim</button>
-    <button class="sound"></button>
-  </div>
-</div></header>
-<main class="wrap">
-  <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
-    <div class="welcome">
-      <h1>Merhaba, Enes! <span class="wave" aria-hidden="true">👋</span></h1>
-      <p>Bugün hangi oyunu keşfetmek istersin?</p>
-      <button id="random"><span data-icon="shuffle"></span>Rastgele Oyna</button>
-    </div>
-  </section>
-  <section class="library" aria-labelledby="list-title">
-    <div class="bar">
-      <h2 id="list-title">Oyunlar<span id="total"></span></h2>
-      <div class="filters" role="group" aria-label="Oyun kategorileri"></div>
-    </div>
-    <div class="cards" aria-live="polite"></div>
-  </section>
-</main>
-</body>
-</html>
+<style>
+@font-face{font-family:Nunito;src:url(assets/nunito.ttf);font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#241c4d;background:radial-gradient(ellipse at 15% 5%,#eae4ff,transparent 52%),radial-gradient(ellipse at 95% 90%,#d8f6fc,transparent 52%),#faf9ff;font:700 18px Nunito,system-ui,sans-serif;min-height:100svh}
+main{width:min(1090px,92%);margin:auto;padding:clamp(24px,6vh,78px) 0 36px;text-align:center}
+header{display:flex;justify-content:center;align-items:center;gap:9px;font-size:21px;font-weight:1000;color:#603bce}
+header img{width:49px;height:49px}
+h1{font-size:clamp(36px,5vw,65px);line-height:1.06;letter-spacing:-.045em;margin:28px 0 8px;font-weight:1000}
+h1 span{color:#7346ed}p{margin:0;color:#645e80}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px}
+a{background:white;border:6px solid white;box-shadow:0 6px #ded9f5,0 18px 40px #2f206212;overflow:hidden;border-radius:34px;text-align:left;text-decoration:none;color:inherit;transition:.2s;display:flex;flex-direction:column;--accent:#7045ed}
+a+a{--accent:#087f80;box-shadow:0 6px #bce6ec,0 18px 40px #204a6212}
+a:hover,a:focus-visible{transform:translateY(-5px);outline:3px solid var(--accent)}
+figure{position:relative;aspect-ratio:2.04;margin:0;border-radius:28px;overflow:hidden;background:#5837d5}
+.space{background:linear-gradient(90deg,#5834d5,transparent 40%),url(assets/uzay.webp) center right/cover}
+figure svg{width:100%;height:100%;display:block}
+section{display:flex;flex:1;flex-direction:column;padding:20px 24px 23px}
+h2{font-size:clamp(26px,3vw,36px);font-weight:1000;letter-spacing:-1px;margin:0 0 4px}
+section p{font-size:17px;line-height:1.5;flex:1}
+b{margin-top:21px;background:var(--accent);color:white;border-radius:17px;padding:13px 21px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+i{font-style:normal;font-size:24px;line-height:1}
+@media(max-width:720px){main{max-width:480px;padding-top:16px}header{font-size:17px}header img{width:36px;height:36px}h1{margin-top:14px}p{font-size:16px}nav{grid-template-columns:1fr;gap:18px;margin-top:18px}figure{aspect-ratio:2.9}figure svg{object-fit:cover}section{padding:10px 14px 13px}section p{font-size:14px}b{font-size:16px;padding:9px 15px;margin-top:10px}a{border-radius:26px}figure{border-radius:21px}}
+</style>
+<main>
+<header><img src="assets/logo.svg" alt="">Enes’in Oyun Dünyası</header>
+<h1>Merhaba, <span>Enes!</span></h1>
+<p>Bugün nerede oynamak istersin?</p>
+<nav aria-label="Oyun seç">
+<a href="gezegen.html"><figure class="space"></figure>
+<section><h2>Oyun Gezegeni</h2><p>8 oyunda şekilleri tamamla, küpleri say ve gezegenleri yakala.</p><b>Oyunları seç <i>→</i></b></section></a>
+<a href="atlas.html"><figure>
+<svg viewBox="0 0 520 255" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#48c7e6"/><stop offset="1" stop-color="#bef6e5"/></linearGradient><radialGradient id="sea" cx=".28" cy=".25" r=".78"><stop stop-color="#64e8ff"/><stop offset="1" stop-color="#0981ce"/></radialGradient><clipPath id="earth"><circle cx="260" cy="153" r="113"/></clipPath></defs>
+<path fill="url(#sky)" d="M0 0H520V255H0z"/>
+<g fill="#fff" opacity=".83"><path d="M-10 102Q2 79 26 86C30 43 90 42 95 85Q122 80 132 106H-10M390 164Q395 139 424 144C431 101 482 105 487 137Q526 121 540 166Z"/></g>
+<circle cx="260" cy="153" r="118" fill="#fcfff6"/>
+<circle cx="260" cy="153" r="113" fill="url(#sea)"/>
+<g clip-path="url(#earth)" fill="#99df60" stroke="#58b86c" stroke-width="4" stroke-linejoin="round">
+<path d="M128 77L190 41 217 50 206 74 188 86 190 101 168 116 180 147 209 153 239 177 225 201 210 219 201 249 186 216 189 184 167 155 142 146Z"/>
+<path d="M270 50L300 20 363 60 391 106 362 143 335 123 327 151 308 119 281 114 270 94 251 102 239 91 259 78Z"/>
+<path d="M254 111L283 115 298 140 320 150 306 172 300 201 282 221 269 201 268 173 242 168 232 141Z"/>
+<path d="M341 189L365 175 382 208 333 210Z"/></g>
+<path d="M26 190C104 238 166 108 105 138S165 261 407 91" stroke="white" stroke-width="5" stroke-dasharray="9 9" fill="none"/>
+<g transform="translate(411 93) rotate(-35)" stroke="#b85a12" stroke-width="3" stroke-linejoin="round"><path fill="#ffbf30" d="M-45 -10L-51 -32 -37 -32 -23 -13 0 -13 -24 -61 -5 -61 30 -14Q84 -11 77 2Q71 13 30 13L-5 60 -24 60 0 12 -22 12 -37 30 -51 30 -45 9Z"/><path fill="white" d="M-30 -8H46Q55 -7 56 0H-30Z"/></g>
+<path d="M247 117C237 101 216 84 216 63A31 31 0 0 1 278 63C278 84 257 101 247 117Z" fill="#ff573e" stroke="white" stroke-width="5"/><circle cx="247" cy="63" r="12" fill="white"/>
+</svg></figure>
+<section><h2>Enes’in Atlası</h2><p>20 bölümde illeri, bayrakları ve nehirleri keşfet. Pasaportuna damga topla.</p><b>Keşfe başla <i>→</i></b></section></a>
+</nav></main></html>
