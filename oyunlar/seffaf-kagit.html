@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şeffaf Kâğıt · Oyun Gezegeni</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/oyun.css?v=2">
+<script defer src="../assets/ortak.js"></script>
+<script defer src="../assets/bulmacalar.js"></script>
+<script defer src="../assets/oyun.js?v=2"></script>
+</head>
+<body data-game="seffaf-kagit" data-puzzle="9">
+<header><div class="wrap header">
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="">Oyun&nbsp;<span>Gezegeni</span></a>
+  <div class="tools"><a href="../gezegen.html" class="home"><span data-icon="back"></span>Oyunlar</a><button class="sound"></button></div>
+</div></header>
+<main class="arena">
+  <div class="heading">
+    <span class="badge">💎</span>
+    <h1>Şeffaf Kâğıt</h1>
+    <button class="restart" aria-label="Yeniden başlat" title="Yeniden başlat"><span data-icon="again"></span></button>
+  </div>
+  <section class="panel">
+    <div class="hud">
+      <span class="round"></span>
+      <div class="track"><div></div></div>
+      <span class="points"><span data-icon="star"></span><span id="score"></span></span>
+    </div>
+    <div class="board"></div>
+    <div class="feedback" role="status"></div>
+  </section>
+</main>
+</body>
+</html>

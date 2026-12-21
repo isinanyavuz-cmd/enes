@@ -46,7 +46,7 @@ function nextRound(){
     'kup-sayma':cubes,
     'sayi-dizileri':sequences
   };
-  run[game]();
+  if (run[game]) run[game](); else puzzle(Number(document.body.dataset.puzzle));
 }
 function finish() {
   clearInterval(timer);

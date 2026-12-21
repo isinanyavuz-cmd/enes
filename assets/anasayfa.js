@@ -1,16 +1,45 @@
-const categories = {
-  'Tümü':'grid', 'BİLSEM':'brain', 'Bilim':'flask', 'Matematik':'math', 'Dikkat':'focus'
-};
+const categories = {'Tümü':'grid','Görsel':'brain','Uzamsal / yön':'again','Dikkat':'focus','Sözel / şifre':'star','Sayısal':'math','Bilim':'flask'};
 const games = [
-  ['Şekil Örüntüleri','BİLSEM','sekil-oruntuleri'],
-  ['Gezegen Avı','Bilim','gezegen-avi'],
-  ['Hızlı İşlem','Matematik','hizli-islem'],
-  ['Hafıza Kartları','Dikkat','hafiza-kartlari'],
-  ['Farklı Olanı Bul','Dikkat','farkli-olani-bul'],
-  ['Bilim Laboratuvarı','Bilim','bilim-laboratuvari'],
-  ['Küp Sayma','BİLSEM','kup-sayma'],
-  ['Sayı Dizileri','Matematik','sayi-dizileri']
-].map(([name,category,id],index)=>({name,category,id,index}));
+  ["Şekil Örüntüsü", "Görsel", "sekil-oruntuleri", 0],
+  ["Şekil Tablosu", "Görsel", "sekil-tablosu", "🎨"],
+  ["Şekil Benzetmesi", "Görsel", "sekil-benzetmesi", "🧩"],
+  ["Desen Tamamlama", "Görsel", "desen-tamamlama", "🌀"],
+  ["Farklı Olan", "Görsel", "farkli-olani-bul", 4],
+  ["Döndürme", "Uzamsal / yön", "dondurme", "🔄"],
+  ["Ayna Görüntüsü", "Uzamsal / yön", "ayna-goruntusu", "🪞"],
+  ["Simetri", "Uzamsal / yön", "simetri", "🦋"],
+  ["Şeffaf Kâğıt", "Uzamsal / yön", "seffaf-kagit", "💎"],
+  ["Parça Birleştirme", "Uzamsal / yön", "parca-birlestirme", "🧩"],
+  ["Üst Üste Çizgiler", "Uzamsal / yön", "ust-uste-cizgiler", "✏️"],
+  ["Küp Sayma", "Uzamsal / yön", "kup-sayma", 6],
+  ["Küpün Yüzünü Bul", "Uzamsal / yön", "kupun-yuzunu-bul", "🎲"],
+  ["Küp Görünümü", "Uzamsal / yön", "kup-gorunumu", "📦"],
+  ["Küp Açılımı", "Uzamsal / yön", "kup-acilimi", "🧊"],
+  ["Katlama", "Uzamsal / yön", "katlama", "📄"],
+  ["Gölge Bulma", "Dikkat", "golge-bulma", "👻"],
+  ["Şekil Sayma", "Dikkat", "sekil-sayma", "🔺"],
+  ["Aynısını Bul", "Dikkat", "aynisini-bul", "🔍"],
+  ["Farkı Bul", "Dikkat", "farki-bul", "👀"],
+  ["Görsel Hafıza", "Dikkat", "gorsel-hafiza", "🧠"],
+  ["Mini Sudoku", "Sözel / şifre", "mini-sudoku", "🔢"],
+  ["Şekil Şifresi", "Sözel / şifre", "sekil-sifresi", "🔐"],
+  ["Terazi", "Sözel / şifre", "terazi", "⚖️"],
+  ["Ok Yolu", "Sözel / şifre", "ok-yolu", "🧭"],
+  ["Eşitlik", "Sayısal", "esitlik", "🟰"],
+  ["Meyveli İşlem", "Sayısal", "meyveli-islem", "🍓"],
+  ["Şifre Çözme", "Sayısal", "sifre-cozme", "🔑"],
+  ["Sayı Makinesi", "Sayısal", "sayi-makinesi", "⚙️"],
+  ["Sayı Örüntüsü", "Sayısal", "sayi-dizileri", 7],
+  ["Sayı Hafızası", "Sayısal", "sayi-hafizasi", "💭"],
+  ["Gezegen Avı", "Bilim", "gezegen-avi", 1],
+  ["Hızlı İşlem", "Sayısal", "hizli-islem", 2],
+  ["Hafıza Kartları", "Dikkat", "hafiza-kartlari", 3],
+  ["Bilim Laboratuvarı", "Bilim", "bilim-laboratuvari", 5]
+].map(([name,category,id,cover],index)=>({name,category,id,cover,index}));
+function picture(g){
+  if(typeof g.cover==='number') return `<img src="assets/kapak-${g.cover}.webp" alt="" width="828" height="462">`;
+  return `<div class="art" aria-hidden="true" style="--h:${(g.index*97+150)%360}"><i>✦</i><span>${g.cover}</span><i>✦</i></div>`;
+}
 const favorites = new Set(read('favoriler',[]));
 let filter = 'Tümü', onlyFavorites = false;
 const chips = $('.filters'), grid = $('.cards');
@@ -32,7 +61,7 @@ function render() {
   grid.innerHTML = shown.map(g=>`
     <article class="card">
       <a class="launch" href="oyunlar/${g.id}.html">
-        <div class="cover"><img src="assets/kapak-${g.index}.webp" alt="" width="828" height="462"></div>
+        <div class="cover">${picture(g)}</div>
         <div class="details">
           <div><h3>${g.name}</h3><span class="tag ${categories[g.category]}">${icon(categories[g.category])}${g.category}</span></div>
           <span class="play">${icon('play')}</span>
