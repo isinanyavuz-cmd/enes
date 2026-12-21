@@ -21,7 +21,9 @@ const games = [
   ['Döndürme','BİLSEM','dondurme'],
   ['Şeffaf Kâğıt','Bilim','seffaf-kagit'],
   ['Mini Sudoku','Matematik','mini-sudoku'],
-  ['Farkı Bul','Dikkat','farki-bul']
+  ['Farkı Bul','Dikkat','farki-bul'],
+  ['Şekil Tablosu','BİLSEM','sekil-tablosu'],
+  ['Sayı Hafızası','Dikkat','sayi-hafizasi']
 ].map(([name,category,id],index)=>({name,category,id,index}));
 const favorites = new Set(read('favoriler',[]));
 let filter = 'Tümü', onlyFavorites = false;
