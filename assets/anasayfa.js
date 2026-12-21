@@ -9,7 +9,11 @@ const games = [
   ['Farklı Olanı Bul','Dikkat','farkli-olani-bul'],
   ['Bilim Laboratuvarı','Bilim','bilim-laboratuvari'],
   ['Küp Sayma','BİLSEM','kup-sayma'],
-  ['Sayı Dizileri','Matematik','sayi-dizileri']
+  ['Sayı Dizileri','Matematik','sayi-dizileri'],
+  ['Parça Birleştirme','BİLSEM','parca-birlestirme'],
+  ['Terazi','Bilim','terazi'],
+  ['Meyveli İşlem','Matematik','meyveli-islem'],
+  ['Ok Yolu','Dikkat','ok-yolu']
 ].map(([name,category,id],index)=>({name,category,id,index}));
 const favorites = new Set(read('favoriler',[]));
 let filter = 'Tümü', onlyFavorites = false;

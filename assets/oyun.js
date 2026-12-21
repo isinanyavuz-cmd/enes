@@ -46,7 +46,8 @@ function nextRound(){
     'kup-sayma':cubes,
     'sayi-dizileri':sequences
   };
-  run[game]();
+  // Yeni etkinlikler kendi HTML sayfalarında playRound işlevini yükler.
+  (run[game] ?? playRound)();
 }
 function finish() {
   clearInterval(timer);
@@ -56,7 +57,11 @@ function finish() {
   const old = read(lastBest,null);
   const best = isMemory ? Math.min(moves,old??Infinity) : Math.max(score,old??0);
   save(lastBest,best);
-  const summary = isMemory ?
+  const summary = game==='parca-birlestirme' ?
+    total+' resmi tamamladın. '+score+' tanesini hatasız birleştirdin.<br>En iyi sonucun '+best+' yıldız.' :
+    game==='terazi' ?
+    total+' turda dengeyi sağladın. '+score+' turda hedefi hiç aşmadın.<br>En iyi sonucun '+best+' yıldız.' :
+    isMemory ?
     moves+' hamlede tüm çiftleri buldun!<br>En iyi sonucun '+best+' hamle.' :
     (isFast ? seconds+' saniyede bitirdin.<br>' : '')+total+' sorudan '+score+' tanesini ilk denemede bildin.<br>En iyi sonucun '+best+' yıldız.';
   board.innerHTML=`<div class="result"><div class="cup">🏆</div><h2>Tebrikler, Enes!</h2><p>${summary}</p>
