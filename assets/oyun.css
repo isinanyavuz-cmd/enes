@@ -119,39 +119,3 @@ body{min-height:100vh;background:radial-gradient(ellipse at 55% 30%,#eee9ff,tran
  .brand{font-size:18px}
  .tools{gap:4px}
 }
-.badge{font-size:36px}
-.demo{background:#f6f4ff;border-radius:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:22px auto;padding:20px 6px;font-size:clamp(20px,4vw,32px);font-weight:900;line-height:1.65}
-.tiles{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(54vw,210px);margin:auto}
-.tiles span,.tiles button{display:grid;place-items:center;border-radius:6px;aspect-ratio:1;background:white;font-size:clamp(16px,5vw,28px);line-height:1}
-.tiles button{box-shadow:0 2px 0 #aa99eb;border:2px solid #b9abff}
-.tiles button:hover{background:#e6dfff}
-.tiles.small,.demo .pixels:not(:only-child){width:min(31vw,162px);margin:0}
-.pixels i{background:linear-gradient(145deg,#ad85ff,#643be1);border-radius:inherit;width:100%;height:100%}
-.net span:empty{background:transparent}
-.net span:not(:empty){background:#e2d9ff}
-.sudoku{background:#ae99e7;border:3px solid #7045ed;gap:1px}
-.sudoku span{border-radius:0}
-.sudoku span:nth-child(4n+2){border-right:3px solid #7045ed}
-.sudoku span:nth-child(n+5):nth-child(-n+8){border-bottom:3px solid #7045ed}
-.quiz{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.quiz button{font-size:clamp(20px,3.5vw,28px);padding:8px;line-height:1.15}
-.quiz:has(.tiles) button{height:auto;aspect-ratio:1;background:#f3f1ff}
-.quiz .tiles{width:100%;gap:2px}
-.quiz .tiles span{border-radius:3px}
-.demo svg:not(.cubes){width:min(30vw,150px)}
-.quiz svg{width:100%;height:100%}
-.demo .cubes{margin:0}
-.demo strong{width:100%;color:#693dd2}
-@media(max-width:600px){
- .quiz{grid-template-columns:repeat(2,minmax(0,1fr));max-width:310px;gap:12px}
- .quiz:has(.tiles){max-width:240px}
- .quiz button{height:62px;font-size:21px}
- .demo{gap:6px;padding:12px 3px}
- .quiz:has(svg) button{height:78px}
- .demo .pixels:not(:only-child),.tiles.small{width:30vw}
-}
-[data-puzzle="8"] .demo .pixels,[data-puzzle="16"] .demo .pixels{position:relative}
-[data-puzzle="8"] .demo .pixels:after,[data-puzzle="16"] .demo .pixels:after{content:"";position:absolute;left:calc(50% - 1px);height:100%;border-left:2px dashed #5039ab}
-.demo strong{font-size:1.32em}
-[data-puzzle="15"] .quiz{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
-@media(max-width:600px){[data-puzzle="15"] .quiz{max-width:280px}}
