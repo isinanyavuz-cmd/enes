@@ -1,15 +1,21 @@
 function playRound(){
   const amount=randomInt(2,6);
   // Her makine önce çarpar, sonra sabit bir sayı ekler veya çıkarır.
-  const [factor,extra]=[[1,amount],[1,-amount],[2,0],[3,0],
+  const [factor,extra]=level===1?[[2,amount],[3,-amount],[4,amount],[5,-amount],
+    [6,amount],[7,-amount],[8,amount],[9,-amount]][current]:[[1,amount],[1,-amount],[2,0],[3,0],
     [2,1],[2,-amount],[3,amount],[4,-amount]][current];
-  const transform=n=>n*factor+extra;
-  const inputs=shuffle(range(8).map(i=>i+Math.max(1,1-Math.floor(extra/factor)))).slice(0,4);
+  const square=level===2;
+  const offset=[0,amount,-amount,0,amount,-amount,amount,-amount][current];
+  const multiple=square && current>=3?(current<6?1:2):0;
+  const transform=n=>square?n*(n+multiple)+offset:n*factor+extra;
+  const first=square?3:Math.max(1,1-Math.floor(extra/factor));
+  const inputs=shuffle(range(square?7:8).map(i=>i+first)).slice(0,4);
   const last=inputs.pop();
   const examples=inputs.sort((a,b)=>a-b).map(n=>`
     <span><b>${n}</b><i>${icon('back')}</i><b>${transform(n)}</b></span>`).join('');
-  const sign=extra>0?'+':'−';
-  const rule=(factor===1?'':' × '+factor)+(extra===0?'':' '+sign+' '+Math.abs(extra));
+  const change=square?offset:extra;
+  const product=square?' × '+(last+multiple):factor===1?'':' × '+factor;
+  const rule=product+(change===0?'':(change>0?' + ':' − ')+Math.abs(change));
   const answer=transform(last);
   question('Makineden hangi sayı çıkacak?',`
     <div class="factory">
@@ -53,8 +59,11 @@ function playRound(){
         <g transform="translate(213 185)"><use class="gear" href="#cog"/></g>
         <g transform="translate(260 186) scale(.72)"><use class="gear small-cog" href="#cog"/></g>
       </svg>
-    </div>`,'Üstteki örneklerde aynı kural uygulanıyor. Turuncu sayı giriyor, mavi sayı çıkıyor.');
+    </div>`,square?(multiple?'Giren sayıyı kendisinden '+multiple+' büyük sayıyla çarp. Sonra ne değişiyor?':
+      'Önce giren sayıyı kendisiyle çarp. Sonra ne değişiyor?'):
+      'Üstteki örneklerde aynı kural uygulanıyor. Turuncu sayı giriyor, mavi sayı çıkıyor.');
   numericOptions(answer,last+rule+' = '+answer,
+    square?'Örnekte '+inputs[0]+' × '+(inputs[0]+multiple)+' = '+inputs[0]*(inputs[0]+multiple)+'. Çıktıyla arasındaki farkı bul.':
     factor===1?'Her örnekte iki sayı arasındaki farkı bul.':
     'Önce giren sayıyı '+factor+' ile çarp.'+(extra?' Sonra çıkan sayıyla karşılaştır.':''));
   board.querySelector('.choices').addEventListener('click',event=>{

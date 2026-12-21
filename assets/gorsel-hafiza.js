@@ -1,6 +1,6 @@
 function playRound(){
-  const size=current<3?3:current<6?4:5;
-  const count=[2,3,4,4,5,6,6,7][current];
+  const size=Math.min(6,(current<3?3:current<6?4:5)+level);
+  const count=[[2,3,4,4,5,6,6,7],[4,5,6,6,7,8,9,10],[6,7,8,9,10,11,12,13]][level][current];
   const locations=shuffle(range(size*size)).slice(0,count);
   question('Yıldızların yerlerini hatırla.',`
     <div class="night">

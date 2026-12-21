@@ -100,3 +100,16 @@
  .piece-tray{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
  .placed{font-size:14px;margin-top:10px}
 }
+
+body:not([data-level=kolay]) .commands{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,42px));row-gap:8px}
+body:not([data-level=kolay]) .arrow-key{width:100%}
+body:not([data-level=kolay]) .robot.walking{transition-duration:.18s}
+body:not([data-level=kolay]) .map button{margin:2px;min-width:0;min-height:0}
+body:not([data-level=kolay]) .weights{max-width:550px}
+body:not([data-level=kolay]) .weights svg{width:92%}
+@media(max-width:550px){
+  body:not([data-level=kolay]) .weights{gap:5px}
+  [data-level=zor] .weights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px}
+  [data-level=zor] .weights button{height:63px}
+  body:not([data-level=kolay]) .fruit-row span{min-width:52px}
+}

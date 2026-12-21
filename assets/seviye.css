@@ -1,0 +1,32 @@
+/* Zorluk seçimi */
+.levels{display:flex;align-items:center;gap:3px;background:#ece9fb;border:1px solid #e3def7;padding:4px;border-radius:27px}
+.levels button{border-radius:22px;height:38px;gap:7px;padding:0 14px;font-size:15px;font-weight:900;flex:1;color:#5c527b;background:transparent;--accent:#098568;--base:#006652}
+.levels button:nth-child(2){--accent:#b95500;--base:#933c02}
+.levels button:nth-child(3){--accent:#d43160;--base:#b0224a}
+.levels span{display:flex;height:17px;align-items:end;gap:2px;color:var(--accent)}
+.levels i{background:currentColor;display:block;width:4px;height:7px;border-radius:3px}
+.levels i:nth-child(2){height:12px}
+.levels i:last-child{height:17px}
+.levels button:first-child i:nth-child(n+2),.levels button:nth-child(2) i:last-child{opacity:.28}
+.levels button[aria-pressed=true]{background:linear-gradient(155deg,#ffffff20,transparent 65%),var(--accent);color:white;box-shadow:0 2px 0 var(--base),0 3px 6px #2514531c;transform:translateY(-1px)}
+.levels [aria-pressed=true] span{color:white}
+@media(hover:hover){.levels button[aria-pressed=false]:hover{background:#ffffffbf;color:var(--base)}}
+.heading .levels{margin-left:auto}
+.heading .restart{margin-left:0}
+.bar{flex-wrap:wrap;flex-direction:row;align-items:center}
+.bar .levels{margin-right:auto}
+@media(max-width:1240px){
+ .bar .levels{margin-right:0}
+ .bar .filters{flex-basis:100%}
+}
+@media(max-width:760px){
+ .heading{flex-wrap:wrap;gap:10px}
+ .heading .restart{margin-left:auto}
+ .heading .levels{order:1;width:100%;margin-top:3px}
+ .levels button{padding:0 9px;height:36px;font-size:14px}
+ .bar{row-gap:12px}
+}
+@media(max-width:570px){
+ .bar .levels{width:100%}
+ .bar{margin:20px 0 16px}
+}

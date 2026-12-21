@@ -43,7 +43,7 @@ function render() {
   $('#total').textContent = shown.length;
   grid.innerHTML = shown.map(g=>`
     <article class="card">
-      <a class="launch" href="oyunlar/${g.id}.html">
+      <a class="launch" href="${levelLink('oyunlar/'+g.id+'.html')}">
         <div class="cover"><img src="assets/kapak-${g.index}.webp" alt="" width="828" height="462"></div>
         <div class="details">
           <div><h3>${g.name}</h3><span class="tag ${categories[g.category]}">${icon(categories[g.category])}${g.category}</span></div>
@@ -74,11 +74,22 @@ $('#favorites').onclick = () => {
 };
 grid.addEventListener('click',event => {
   const a = event.target.closest('.launch');
-  if(a && location.protocol==='file:') a.search = sound?'?sesli':'?sessiz';
+  if(a && location.protocol==='file:') a.search=levelLink('')+(level?'&':'?')+(sound?'sesli':'sessiz');
 });
 $('#random').onclick = () => {
   const links = grid.querySelectorAll('a');
   if(links.length) links[Math.floor(Math.random()*links.length)].click();
-  else location.href = 'oyunlar/'+games[Math.floor(Math.random()*games.length)].id+'.html'+(sound?'':'?sessiz');
+  else {
+    const url=new URL(levelLink('oyunlar/'+games[Math.floor(Math.random()*games.length)].id+'.html'),location.href);
+    if(!sound)url.searchParams.set('sessiz','');
+    location.href=url;
+  }
 };
+levelGroup.addEventListener('change',render);
+window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return;
+  level=Math.max(0,levelIds.indexOf(read('seviye',levelIds[level])));
+  showLevel();
+  render();
+});
 render();

@@ -58,6 +58,9 @@ window.addEventListener('pageshow',e => {
 if (location.protocol === 'file:' && document.body.dataset.game) {
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (link) link.search = sound ? '?sesli' : '?sessiz';
+    if (link) {
+      link.search=sound?'?sesli':'?sessiz';
+      if(link.pathname.endsWith('/gezegen.html'))link.search+='&seviye='+levelIds[level];
+    }
   });
 }

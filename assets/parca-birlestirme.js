@@ -17,7 +17,7 @@ function piecePath(i,n){
 }
 
 function playRound(){
-  const n=current<2?2:current<6?3:4;
+  const n=(current<2?2:current<6?3:4)+level;
   const queue=shuffle(range(n*n));
   const scene=order[current];
   const names=['Tilki','Uçak','Deniz kaplumbağası','Panda','Denizaltı','Aslan','Penguen','Uzay kedisi'];

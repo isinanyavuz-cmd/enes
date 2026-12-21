@@ -119,3 +119,25 @@ body{min-height:100vh;background:radial-gradient(ellipse at 55% 30%,#eee9ff,tran
  .brand{font-size:18px}
  .tools{gap:4px}
 }
+
+/* Daha uzun diziler ve daha büyük oyun alanları */
+.pattern{gap:clamp(2px,.8vw,10px);padding-inline:6px}
+.pattern>div{flex:1;max-width:68px}
+body[data-level=zor] .equation{font-size:clamp(22px,6.9vw,52px)}
+[data-game=sayi-dizileri]:not([data-level=kolay]) .series{gap:3px}
+[data-game=sayi-dizileri]:not([data-level=kolay]) .series>div{width:16%;font-size:clamp(15px,4.6vw,36px)}
+[data-game=sayi-dizileri]:not([data-level=kolay]) .series>div:nth-last-child(n+8),
+[data-game=sayi-dizileri]:not([data-level=kolay]) .series>div:nth-last-child(n+8)~div{width:12%}
+[data-level=orta] .memory{grid-template-columns:repeat(5,minmax(0,1fr));max-width:500px}
+[data-level=zor] .memory{grid-template-columns:repeat(6,minmax(0,1fr));max-width:530px}
+body:not([data-level=kolay]) .memory{gap:clamp(5px,1.5vw,10px)}
+body:not([data-level=kolay]) .memory button{font-size:clamp(22px,6vw,40px);border-radius:22%;border-width:2px}
+body:not([data-level=kolay]) .odd{max-width:430px;gap:clamp(4px,1.4vw,9px)}
+.odd button:has(svg){min-width:0;border-radius:22%;box-shadow:0 2px var(--line)}
+.odd svg{width:81%;pointer-events:none}
+.measures{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.measures span{font-size:14px;color:#5c4ca2;background:#f0ebff;border-radius:16px;padding:8px 14px}
+.measures span+span{background:#d9f6ff;color:#046c95}
+.measures b{display:block;font-weight:1000;font-size:21px}
+.test-cube{display:inline-block;width:55px;aspect-ratio:1;border-radius:13px;background:linear-gradient(130deg,#ffc14c,#ff6019);box-shadow:inset 4px 5px 0 #fff7,inset -4px -6px 0 #b2381770,0 3px 6px #923c252b}
+body:not([data-level=kolay]) .cubes{height:clamp(205px,36vh,305px);width:100%}

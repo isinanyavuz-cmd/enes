@@ -1,13 +1,15 @@
 function playRound(){
-  const digits=shuffle([1,2,3,4]);
-  // İkili satır ve sütun gruplarını birlikte taşıyarak 2×2 kutuları koru.
-  const axis=()=>shuffle([0,2]).flatMap(start=>shuffle([start,start+1]));
-  const rows=axis(),cols=axis();
-  const all=range(16);
-  const row=i=>Math.floor(i/4), col=i=>i%4;
-  const box=i=>Math.floor(row(i)/2)*2+Math.floor(col(i)/2);
+  const n=level?6:4,width=n/2;
+  const numbers=range(n).map(i=>i+1),digits=shuffle(numbers);
+  // Satırları ikili, sütunları kutu genişliğine göre grupla.
+  const axis=size=>shuffle(range(n/size)).flatMap(g=>shuffle(range(size).map(j=>g*size+j)));
+  const rows=axis(2),cols=axis(width);
+  const all=range(n*n);
+  const row=i=>Math.floor(i/n), col=i=>i%n;
+  const box=i=>Math.floor(row(i)/2)*2+Math.floor(col(i)/width);
   const related=(i,j)=>row(i)===row(j)||col(i)===col(j)||box(i)===box(j);
-  const answer=all.map(i=>digits[([0,2,1,3][rows[row(i)]]+cols[col(i)])%4]);
+  const offset=r=>r%2*width+Math.floor(r/2);
+  const answer=all.map(i=>digits[(offset(rows[row(i)])+cols[col(i)])%n]);
   const candidates=(grid,i)=>digits.filter(v=>!all.some(j=>related(i,j)&&grid[j]===v));
   function nextSingle(grid){
     return all.find(i=>!grid[i] && candidates(grid,i).length===1);
@@ -25,14 +27,15 @@ function playRound(){
     values[i]=0;
     if(solvable(values))holes++;
     else values[i]=answer[i];
-    if(holes>=3+current)break;
+    if(holes>=[3,9,17][level]+current)break;
   }
   question('Mini Sudoku’yu tamamla.',`
     <div class="sudoku">
       ${all.map(i=>`<button data-pos="${i}"></button>`).join('')}
     </div>
-    <div class="keypad">${[1,2,3,4].map(v=>`<button data-value="${v}">${v}</button>`).join('')}</div>`,
-    'Sarı kare için sayı seç. Her satır, sütun ve kutuda 1, 2, 3 ve 4 birer kez olmalı.');
+    <div class="keypad">${numbers.map(v=>`<button data-value="${v}">${v}</button>`).join('')}</div>`,
+    level?'Sarı kare için sayı seç. Her satır, sütun ve 2 × 3 kutuda 1’den 6’ya tüm sayılar birer kez olmalı.':
+      'Sarı kare için sayı seç. Her satır, sütun ve kutuda 1, 2, 3 ve 4 birer kez olmalı.');
   const cells=Array.from(board.querySelectorAll('.sudoku button'));
   const keys=Array.from(board.querySelectorAll('.keypad button'));
   let selected=nextSingle(values);
@@ -42,7 +45,7 @@ function playRound(){
       cell.textContent=v||'';
       cell.dataset.value=v;
       cell.disabled=Boolean(v);
-      cell.setAttribute('aria-label',coordinates(i,4)+', '+(v||'boş'));
+      cell.setAttribute('aria-label',coordinates(i,n)+', '+(v||'boş'));
       cell.classList.toggle('active',selected===i);
       cell.classList.remove('conflict');
     });
@@ -70,7 +73,7 @@ function playRound(){
     cells[selected].classList.add('entered');
     selected=nextSingle(values);
     paint();
-    if(values.every(Boolean))correct('Her satır, sütun ve kutuda dört farklı sayı var!');
+    if(values.every(Boolean))correct('Her satır, sütun ve kutuda '+n+' farklı sayı var!');
     else progressTone();
   });
   paint();

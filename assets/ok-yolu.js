@@ -1,6 +1,6 @@
 function playRound(){
-  const size = current<4 ? 4 : 5;
-  const steps = 3+current;
+  const size = (current<4 ? 4 : 5)+level;
+  const steps = 3+current+4*level;
   const directions = [
     {dx:1,dy:0,angle:0,name:'Sağa'}, {dx:0,dy:1,angle:90,name:'Aşağı'},
     {dx:-1,dy:0,angle:180,name:'Sola'}, {dx:0,dy:-1,angle:270,name:'Yukarı'}
@@ -31,11 +31,12 @@ function playRound(){
   const cells = range(size*size).map(i=>`
     <button aria-label="${Math.floor(i/size)+1}. satır, ${i%size+1}. sütun${i===path[0]?', robotun başlangıcı':''}" class="${i===path[0]?'start':''}"></button>`).join('');
   question('Robot hangi kareye ulaşır?',
-    `<div class="route"><div class="commands">${trail}</div>
+    `<div class="route"><div class="commands" style="--cols:${steps>10?Math.ceil(steps/2):steps}">${trail}</div>
       <div class="map" style="--size:${size}">${cells}
         <img class="robot" src="../assets/oyuncak/robot.webp" alt="">
       </div></div>`,
-    'Her ok bir adım. Robotun duracağı kareyi seç.');
+    steps>10?'Okları üst sıradan başlayarak soldan sağa izle. Robot nerede durur?':
+      'Her ok bir adım. Robotun duracağı kareyi seç.');
   const robot = $('.robot'), keys = board.querySelectorAll('.arrow-key');
   const squares = board.querySelectorAll('.map button');
   function position(i){
@@ -61,7 +62,7 @@ function playRound(){
       });
       btn.innerHTML=icon('star');
       keys.forEach(key=>key.classList.remove('used'));
-      const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+      const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : [320,255,205][level];
       let step=0;
       function walk(){
         if(step===steps){

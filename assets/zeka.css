@@ -125,3 +125,41 @@ button[hidden]{display:none}
   .board .caption{font-size:13px}
   .gem-tray{gap:5px}
 }
+
+/* Şekillerin yönü ve büyük tablolar */
+.mystery{transform:rotate(var(--angle));transition:transform .55s}
+.board:has(.right) .mystery{transform:rotate(0)}
+[data-level=zor] .animal-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:388px}
+[data-level=zor] .animal-choices button{width:100%}
+[data-level=zor] .light-table .back img{transform:rotate(-90deg)}
+[data-level=zor] .board:has(.sheet-answers .right) .back{transform:translateX(-75%) rotate(90deg)}
+[data-level=zor] .turn-stage{gap:5%}
+[data-level=zor] .turn-sign{font-size:clamp(16px,4.8vw,26px)}
+[data-level=zor] .turn-sign svg{height:clamp(30px,8vw,53px)}
+.turn-stage .then{color:#744cbb;font-size:clamp(16px,4vw,26px)}
+body:not([data-level=kolay]) .gem-tray{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,68px));row-gap:12px}
+body:not([data-level=kolay]) .gem-tray button{width:100%}
+.gem-tray .mirror img{transform:scaleX(-1)}
+.gem-tray .inverted img{transform:scaleY(-1)}
+[data-value="5"]{--ink-color:#ea4275}
+[data-value="6"]{--ink-color:#5556d3}
+body:not([data-level=kolay]) .sudoku{grid-template:repeat(6,minmax(0,1fr))/repeat(6,minmax(0,1fr));max-width:370px;gap:3px}
+body:not([data-level=kolay]) .sudoku button{margin:0;font-size:clamp(20px,5.2vw,31px)}
+body:not([data-level=kolay]) .sudoku button:nth-child(6n+3){margin-right:3px}
+body:not([data-level=kolay]) .sudoku button:nth-child(6n+4){margin-left:3px}
+body:not([data-level=kolay]) .sudoku button:nth-child(n+7):nth-child(-n+12),
+body:not([data-level=kolay]) .sudoku button:nth-child(n+19):nth-child(-n+24){margin-bottom:3px}
+body:not([data-level=kolay]) .sudoku button:nth-child(n+13):nth-child(-n+18),
+body:not([data-level=kolay]) .sudoku button:nth-child(n+25):nth-child(-n+30){margin-top:3px}
+body:not([data-level=kolay]) .keypad{gap:clamp(4px,1.5vw,10px)}
+body:not([data-level=kolay]) .keypad button{width:14.8%;max-width:55px;font-size:clamp(21px,6vw,31px)}
+@media(max-width:540px){
+  body:not([data-level=kolay]) .sheet-answers,body:not([data-level=kolay]) .tile-answers{max-width:300px}
+  body:not([data-level=kolay]) .turn-stage .tile-grid{width:42%}
+  body:not([data-level=kolay]) .light-table{gap:12%}
+  body:not([data-level=kolay]) .light-table .sheet{width:40%}
+  body:not([data-level=kolay]) .board:has(.sheet-answers .right) .front{transform:translateX(65%)}
+  [data-level=orta] .board:has(.sheet-answers .right) .back{transform:translateX(-65%)}
+  [data-level=zor] .board:has(.sheet-answers .right) .back{transform:translateX(-65%) rotate(90deg)}
+  body:not([data-level=kolay]) .sheet-answers .sheet,body:not([data-level=kolay]) .tile-answers .tile-grid{padding:1.8%}
+}

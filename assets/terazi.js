@@ -1,12 +1,24 @@
 function playRound(){
   // İlk turlarda iki, sonraki turlarda üç ağırlıkla denge kurulabilir.
-  const levels = [
+  const easyWeights = [
     [1,2,4,5], [2,4,5,7], [3,5,6,9], [4,5,7,10],
     [2,3,4,8], [3,5,7,11], [4,6,9,12], [6,8,11,15]
   ];
-  const masses=levels[current];
+  let masses=easyWeights[current];
   const solution=current<4 ? [0,current<2?1:2] : [0,1,2];
-  const target=solution.reduce((v,k)=>v+masses[k],0);
+  let target=solution.reduce((v,k)=>v+masses[k],0);
+  if(level){
+    // Soldaki hedefe ulaşan tek bir ağırlık grubu var.
+    const challenges=level===1 ? [
+      [28,4,5,6,7,16],[29,4,5,9,15,19],[44,5,6,10,14,20],[41,6,10,13,17,22],
+      [42,9,12,13,16,21],[48,9,11,13,22,24],[64,10,20,22,26,28],[76,15,19,24,25,27]
+    ] : [
+      [51,7,12,13,14,16,17],[43,5,7,8,9,13,17],[50,9,11,12,16,17,18],[48,6,8,11,13,17,21],
+      [71,8,11,15,23,24,25],[83,8,9,14,20,23,26],[90,16,19,20,24,25,26],[109,17,22,26,28,30,31]
+    ];
+    target=challenges[current][0];
+    masses=shuffle(challenges[current].slice(1));
+  }
   const active=new Set();
   const palettes=[
     ['#c18aff','#8d44ec','#6221bb'],['#63e4ff','#0da5ed','#0061bc'],
@@ -23,7 +35,7 @@ function playRound(){
     return `<ellipse cy="-82" rx="15" ry="17" fill="none" stroke="url(#metal${i})" stroke-width="10"/>
       <path d="M-44 -8L-36 -58Q-34 -72 -20 -72H20Q34 -72 36 -58L44 -8Q45 0 34 0H-34Q-45 0 -44 -8" fill="url(#metal${i})"/>
       <path d="M-30 -52Q-30 -65 -20 -65H10" fill="none" stroke="#ffffff88" stroke-width="5" stroke-linecap="round"/>
-      <text text-anchor="middle" fill="white" font-size="36" font-weight="1000" y="-19">${n}</text>`;
+      <text text-anchor="middle" fill="${i===5?'#713000':'white'}" font-size="${n>99?30:36}" font-weight="1000" y="-19">${n}</text>`;
   }
   function pan(name,x){
     return `<g transform="translate(${x} 0)"><g class="pan ${name}">
