@@ -16,6 +16,15 @@ function piecePath(i,n){
   return path+'Z';
 }
 
+// İşaretçinin değil, sürüklenen parçanın görsel merkezinin konumuna bak.
+// Doğru parçada kenarlara küçük bir tolerans ver; komşu hücrenin merkezini kabul etme.
+function puzzleDropIndex(n,id,x,y){
+  const col=id%n,row=Math.floor(id/n);
+  if(Math.abs(x-(col*100+50))<=58 && Math.abs(y-(row*100+50))<=58)return id;
+  if(x<0 || y<0 || x>=n*100 || y>=n*100)return -1;
+  return Math.floor(y/100)*n+Math.floor(x/100);
+}
+
 function playRound(){
   const n=(current<2?2:current<6?3:4)+level;
   const queue=shuffle(range(n*n));
@@ -89,32 +98,52 @@ function playRound(){
       <path d="${paths[i]}" stroke="#fff" stroke-width="2" fill="none"/>
     </svg>`;
   }
-  // Kısa dokunuş seçim yapar. Sürüklemede parmak altındaki hedefi vurgula.
+  // Kısa dokunuş seçim yapar; sürüklemede parça hedefteki boyutuna gelir.
   function drag(e){
     if(e.button!==0 || !e.isPrimary) return;
-    const btn=e.currentTarget;
+    const btn=e.currentTarget, art=btn.firstElementChild;
+    const rect=art.getBoundingClientRect();
+    const startX=rect.left+rect.width/2,startY=rect.top+rect.height/2;
+    const grabX=e.clientX-startX,grabY=e.clientY-startY;
+    const id=Number(btn.dataset.piece);
     btn.setPointerCapture(e.pointerId);
     select(btn);
-    let moving=false, target;
+    let moving=false,target;
+    function update(move){
+      const matrix=frame.getScreenCTM();
+      if(!matrix || !rect.width || !rect.height)return;
+      // 148 birimlik parça SVG'sini 100 birimlik pano hücresiyle aynı ölçekte çiz.
+      const scale=Math.hypot(matrix.a,matrix.b)*148/Math.min(rect.width,rect.height);
+      const centerX=move.clientX-grabX*scale,centerY=move.clientY-grabY*scale;
+      art.style.transform='translate('+(centerX-startX)+'px,'+(centerY-startY)+'px) scale('+scale+')';
+      const point=new DOMPoint(centerX,centerY).matrixTransform(matrix.inverse());
+      const index=puzzleDropIndex(n,id,point.x,point.y);
+      target?.classList.remove('over');
+      target=index<0?null:frame.querySelector('[data-slot="'+index+'"]:not(.locked)');
+      target?.classList.add('over');
+    }
+    function cleanup(){
+      btn.onpointermove=btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=null;
+      btn.classList.remove('dragging');
+      art.style.transform='';
+      target?.classList.remove('over');
+    }
     btn.onpointermove=move=>{
-      const dx=move.clientX-e.clientX,dy=move.clientY-e.clientY;
-      if(!moving && Math.hypot(dx,dy)<5)return;
+      if(move.pointerId!==e.pointerId)return;
+      if(!moving && Math.hypot(move.clientX-e.clientX,move.clientY-e.clientY)<5)return;
       moving=true;
       btn.classList.add('dragging');
-      btn.firstElementChild.style.transform='translate('+dx+'px,'+dy+'px)';
-      target?.classList.remove('over');
-      target=document.elementFromPoint(move.clientX,move.clientY)?.closest('.scene path:not(.locked)');
-      target?.classList.add('over');
+      update(move);
     };
-    btn.onlostpointercapture=()=>{
-      btn.onpointermove=null;
-      btn.classList.remove('dragging');
-      btn.firstElementChild.style.transform='';
-      target?.classList.remove('over');
-    };
+    btn.onlostpointercapture=cleanup;
+    btn.onpointercancel=cleanup;
     btn.onpointerup=up=>{
-      btn.onlostpointercapture();
-      if(moving && target) place(target);
+      if(up.pointerId!==e.pointerId)return;
+      if(!moving && Math.hypot(up.clientX-e.clientX,up.clientY-e.clientY)>=5)moving=true;
+      if(moving) update(up);
+      const drop=target;
+      cleanup();
+      if(moving && drop)place(drop);
     };
   }
 

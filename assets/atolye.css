@@ -86,7 +86,8 @@
 .piece-tray button[aria-pressed=true]{background:#ede4ff;border-color:#8751ff;box-shadow:0 4px 0 #b99aff}
 .piece-tray button:active{transform:none}
 .piece-tray svg{width:94%;height:94%;position:absolute;pointer-events:none;filter:drop-shadow(0 3px 2px #4b326044)}
-.piece-tray .dragging{z-index:2}
+.piece-tray .dragging{z-index:10;overflow:visible}
+.piece-tray .dragging svg{transform-origin:center;will-change:transform}
 .puzzle.solved .rack{display:none}
 @media(hover:hover){
  .piece-tray button{cursor:grab}
