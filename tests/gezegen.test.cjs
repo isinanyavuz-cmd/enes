@@ -68,3 +68,49 @@ for(const [level,layouts] of buildings.entries()){
   }
 }
 console.log(wordLists.flat().length+' kelime, 250 dönüş dizisi ve 24 küp yapısı doğrulandı.');
+
+// Ayna Görüntüsü: tablo istenen sayıda şekil içermeli, dört yansıma da farklı olmalı.
+{
+  const {mirrorCells}=load('ayna-goruntusu','mirrorCells');
+  for(const [n,counts] of [[2,[2,3]],[3,[4,5]],[4,[7,8]]])for(const count of counts)for(let i=0;i<100;i++){
+    const cells=mirrorCells(n,count,[0,1,2,3,4,5]);
+    assert.equal(cells.filter(v=>v!==null).length,count);
+    const flip=(x,y)=>cells.map((_,k)=>cells[(y?n-1-Math.floor(k/n):Math.floor(k/n))*n+(x?n-1-k%n:k%n)]).join();
+    assert.equal(new Set([flip(0,0),flip(1,0),flip(0,1),flip(1,1)]).size,4);
+  }
+}
+
+// Devre Kurma: tur çözülmemiş başlar, kurulan çözüm iki ucu da ampule bağlar.
+{
+  const {buildCircuit,circuitState}=load('devre-kurma','buildCircuit,circuitState');
+  for(const [n,totals] of [[3,[6,8]],[4,[8,10,12,14]],[5,[12,14,16,18,20]]])for(const total of totals)for(let i=0;i<40;i++){
+    const {tiles,solved}=buildCircuit(n,total,1);
+    assert.equal(circuitState(tiles,n).closed,false);
+    assert.equal(circuitState(solved,n).closed,true);
+    solved.forEach((t,k)=>{if(t)assert.equal(tiles[k].type,t.type);});
+  }
+}
+
+// Sayı Piramidi: her adımın sonucu gerçek değere eşit ve pozitif tam sayı.
+{
+  const {buildPyramid,brickSums}=load('sayi-piramidi','buildPyramid,brickSums');
+  for(const level of [0,1,2])for(let round=0;round<8;round++)for(let i=0;i<40;i++){
+    const {rows,answer,values,steps}=buildPyramid(level,round);
+    for(const [top,left,right] of brickSums(rows))assert.equal(answer[top],answer[left]+answer[right]);
+    assert.equal(steps.length,values.filter(v=>v===null).length);
+    for(const {index,value} of steps){assert.equal(value,answer[index]);assert.ok(Number.isInteger(value)&&value>0);}
+  }
+}
+
+// Kim Nerede?: ipuçlarını sağlayan tek bir sıralama var ve hiçbiri gereksiz değil.
+{
+  const {buildClues,clueMatches,orders}=load('kim-nerede','buildClues,clueMatches,orders');
+  for(const level of [0,1,2])for(let i=0;i<150;i++){
+    const {n,places,clues}=buildClues(level);
+    const found=clueMatches(clues,orders(n));
+    assert.equal(found.length,1);
+    assert.equal(found[0].join(),places.join());
+    for(const clue of clues)assert.ok(clueMatches(clues.filter(c=>c!==clue),orders(n)).length>1);
+  }
+}
+console.log('Ayna Görüntüsü ve üç yeni oyunun turları doğrulandı.');

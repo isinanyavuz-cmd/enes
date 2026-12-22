@@ -1,14 +1,20 @@
+// Bir köşede tek bir işaret bulunması dört yansımanın farklı olmasını sağlar.
+function mirrorCells(n,count,symbols){
+  const cells=range(n*n).map(()=>null);
+  const corners=[0,n-1,n*(n-1),n*n-1];
+  const corner=pick(corners);
+  cells[corner]=symbols[0];
+  // 2 × 2 tabloda her kare köşedir. Orada kalan köşeler de kullanılır, şekiller tekrar etmez.
+  const places=shuffle(range(n*n).filter(i=>n===2?i!==corner:!corners.includes(i)));
+  for(let k=1;k<count;k++)cells[places[k-1]]=symbols[k%symbols.length];
+  return cells;
+}
 function playRound(){
   const n=level+2;
   const horizontal=level>0 && current%2===1;
   const count=[2,4,7][level]+Number(current>=4);
-  const corners=[0,n-1,n*(n-1),n*n-1];
-  // Bir köşede tek bir işaret bulunması dört yansımanın farklı olmasını sağlar.
-  const places=shuffle(range(n*n).filter(i=>!corners.includes(i)));
-  const cells=range(n*n).map(()=>null);
   const symbols=shuffle(range(tokens.length));
-  cells[pick(corners)]=symbols[0];
-  for(let k=1;k<count;k++)cells[places[k-1]]=symbols[k%tokens.length];
+  const cells=mirrorCells(n,count,symbols);
   function reflect(x,y){
     return range(n*n).map(i=>{
       const r=Math.floor(i/n),c=i%n;

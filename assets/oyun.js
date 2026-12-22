@@ -24,8 +24,8 @@ function statusBar(completed) {
 function begin() {
   clearInterval(timer); clearTimeout(timeout);
   current=score=moves=started=0;
-  total = isMemory ? [8,10,15][level] : isFast ? 10 : 8;
-  order = shuffle(range(total));
+  total = isMemory ? [8,10,15][level] : isFast ? 10 : game==='parca-birlestirme' ? puzzleSizes[level].length : 8;
+  order = shuffle(range(Math.max(8,total)));
   nextRound();
 }
 function nextRound(){
@@ -55,7 +55,7 @@ function finish() {
   const seconds = elapsed();
   const lastBest = 'rekor-'+game+(level?'-'+levelIds[level]:'');
   const old = read(lastBest,null);
-  const best = isMemory ? Math.min(moves,old??Infinity) : Math.max(score,old??0);
+  const best = isMemory ? Math.min(moves,old??Infinity) : Math.max(score,Math.min(old??0,total));
   save(lastBest,best);
   const summary = game==='parca-birlestirme' ?
     total+' resmi tamamladın. '+score+' tanesini hatasız birleştirdin.' :

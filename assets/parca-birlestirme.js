@@ -1,3 +1,6 @@
+// Büyük yapbozlarda resim sayısı azalır, bir oyun yaklaşık 100 parçada biter.
+const puzzleSizes=[[2,2,3,3,3,3,4,4],[3,4,4,4,5,5],[4,5,5,6]];
+
 // Komşu parçalar aynı kenar eğrisini ters yönden paylaşır.
 function piecePath(i,n){
   const x=i%n, y=Math.floor(i/n);
@@ -26,7 +29,7 @@ function puzzleDropIndex(n,id,x,y){
 }
 
 function playRound(){
-  const n=(current<2?2:current<6?3:4)+level;
+  const n=puzzleSizes[level][current];
   const queue=shuffle(range(n*n));
   const scene=order[current];
   const names=['Tilki','Uçak','Deniz kaplumbağası','Panda','Denizaltı','Aslan','Penguen','Uzay kedisi'];
