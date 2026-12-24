@@ -6,12 +6,13 @@ const root=path.resolve(__dirname,'../..');
 const mt={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.ttf':'font/ttf'};
 http.createServer((q,r)=>{
   const p=path.join(root,decodeURIComponent(q.url.split('?')[0]));
+  if(!p.startsWith(root+path.sep)){r.writeHead(403);r.end();return;}
   fs.readFile(p,(e,d)=>{
     if(e){r.writeHead(404);r.end();}
     else{r.writeHead(200,{'content-type':mt[path.extname(p)]||'text/plain'});r.end(d);}
   });
-}).listen(8126);
-const B='http://localhost:8126/';
+}).listen(8126,'127.0.0.1');
+const B='http://127.0.0.1:8126/';
 async function player(g){
   const t0=Date.now(),all=s=>[...document.querySelectorAll(s)];
   let S;
