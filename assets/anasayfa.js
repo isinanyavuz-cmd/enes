@@ -36,7 +36,10 @@ const games = [
   ['Şekil Sayma', 'Matematik', 'sekil-sayma'],
   ['Küpün Yüzünü Bul', 'BİLSEM', 'kupun-yuzunu-bul'],
   ['Küp Görünümü', 'Matematik', 'kup-gorunumu'],
-  ['Şifre Çözme', 'Dikkat', 'sifre-cozme']
+  ['Şifre Çözme', 'Dikkat', 'sifre-cozme'],
+  ['Devre Kurma', 'Bilim', 'devre-kurma'],
+  ['Sayı Piramidi', 'Matematik', 'sayi-piramidi'],
+  ['Kim Nerede?', 'BİLSEM', 'kim-nerede']
 ].map(([name,category,id],index)=>({name,category,id,index}));
 const favorites = new Set(read('favoriler',[]));
 let filter = 'Tümü', onlyFavorites = false;
@@ -50,16 +53,25 @@ Object.entries(categories).forEach(([label,symbol]) => {
 function favLabel(game) {
   return game.name + (favorites.has(game.id)?' oyununu favorilerden çıkar':' oyununu favorilere ekle');
 }
+// Seçili seviyede kazanılmış en iyi sonuç. Hiç oynanmamış oyunda rozet görünmez.
+function recordBadge(game) {
+  const best = read('rekor-'+game.id+(level?'-'+levelIds[level]:''),null);
+  if (!Number.isFinite(best)) return '';
+  if (game.id==='hafiza-kartlari') return `<span class="record">${icon('star')}${best} hamle</span>`;
+  const total = game.id==='hizli-islem' ? 10 : game.id==='parca-birlestirme' ? [8,6,4][level] : 8;
+  const stars = Math.min(best,total);
+  return `<span class="record${stars===total?' full':''}" role="img" aria-label="Rekorun ${total} üzerinden ${stars} yıldız">${icon('star')}${stars} / ${total}</span>`;
+}
 function render() {
   $('#favorites').setAttribute('aria-pressed',onlyFavorites);
   $('#list-title').firstChild.nodeValue = onlyFavorites?'Favorilerim':'Oyunlar';
   [...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter));
   const shown = games.filter(g=>(!onlyFavorites || favorites.has(g.id)) && (filter==='Tümü'||g.category===filter));
   $('#total').textContent = shown.length;
-  grid.innerHTML = shown.map(g=>`
+  grid.innerHTML = shown.map((g,i)=>`
     <article class="card">
       <a class="launch" href="${levelLink('oyunlar/'+g.id+'.html')}">
-        <div class="cover"><img src="assets/kapak-${g.index}.webp" alt="" width="828" height="462"></div>
+        <div class="cover"><img src="assets/kapak-${g.index}.webp" alt="" width="828" height="462"${i<8?'':' loading="lazy"'}>${recordBadge(g)}</div>
         <div class="details">
           <div><h3>${g.name}</h3><span class="tag ${categories[g.category]}">${icon(categories[g.category])}${g.category}</span></div>
           <span class="play">${icon('play')}</span>

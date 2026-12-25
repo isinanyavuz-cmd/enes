@@ -1,6 +1,6 @@
 # Devir belgesi
 
-24 Aralık 2026 itibarıyla yazıldı. Proje başka bir Claude hesabına geçerken hazırlandı.
+24 Aralık 2026'da yazıldı, 25 Aralık'ta güncellendi. Proje başka bir Claude hesabına geçerken hazırlandı.
 
 Bu depo herkese açıktır ve kökteki dosyalar siteyle birlikte yayınlanır. Bu belgeye, pull request metinlerine ve commit başlıklarına çocuğa ait bilgi, başka özel bilgi, belirteç veya parola yazılmaz.
 
@@ -11,7 +11,7 @@ Bu depo herkese açıktır ve kökteki dosyalar siteyle birlikte yayınlanır. B
 | Sayfa | İçerik |
 | --- | --- |
 | `index.html` | Ana sayfa, dört oyun dünyasına bağlantı verir |
-| `gezegen.html` ve `oyunlar/` | Oyun Gezegeni: her biri üç seviyeli kısa oyunlar (`main`'de 35, PR 2 ile 38) |
+| `gezegen.html` ve `oyunlar/` | Oyun Gezegeni: her biri üç seviyeli 38 kısa oyun |
 | `atlas.html` | Atlas, Bayrak Avı dahil |
 | `yorunge.html` | Yörünge, blok kodlama |
 | `patikod.html` | PatiKod |
@@ -24,34 +24,35 @@ Bu depo herkese açıktır ve kökteki dosyalar siteyle birlikte yayınlanır. B
 
 ## Şu anki durum
 
-- `main` ve `gh-pages` aynı commit'tedir (`e743aba`, 23 Aralık 2026). GitHub'ın yayın kayıtlarına göre site `gh-pages` dalından yayınlanır.
-- 23 Aralık'taki son iki commit (Bayrak Avı, yeni bölüm menüsü ve yenilenen ana sayfa) bu Claude projesinin dışında yapıldı; ayrıntısı burada bilinmiyor.
+- `main` en ileri daldır: PR 1, PR 2 ve PR 3 içindedir.
+- **Yayındaki site `main`'in gerisindedir.** Site `gh-pages` dalından yayınlanır ve o dal `e743aba` commit'indedir (23 Aralık 2026). PR 2'nin üç yeni oyunu ve düzeltmeleri henüz canlıda değildir.
+- 23 Aralık'taki iki commit (Bayrak Avı, yeni bölüm menüsü ve yenilenen ana sayfa) bu Claude projesinin dışında yapıldı; ayrıntısı burada bilinmiyor.
 
 ### Dallar ve pull request'ler
 
 | Dal | Durum |
 | --- | --- |
 | `main` | Varsayılan dal |
-| `gh-pages` | Yayındaki site |
-| `claude/project-thread-5rybuo` | PR 2, açık, birleştirilmedi |
-| `claude/devir` | Bu belge |
+| `gh-pages` | Yayındaki site, `main`'in gerisinde |
+| `claude/project-thread-5rybuo` | PR 2, 25 Aralık'ta birleşti |
+| `claude/devir` | PR 3 (bu belge), 25 Aralık'ta birleşti |
 | `fix/parca-birlestirme-merkez-20261222` | PR 1, 22 Aralık'ta birleşti |
 
-## Yarım iş: PR 2
+Birleşen dallar silinmedi. GitHub `claude/devir` ve `fix/...` dallarını "ileride" gösterir, çünkü ikisi `main`'e farklı commit'lerle girdi; içerikleri `main`'dedir.
 
-Üç yeni oyun (Devre Kurma, Sayı Piramidi, Kim Nerede?) ve şu düzeltmeleri getirir:
+## PR 2 ile gelenler
+
+Üç yeni oyun (Devre Kurma, Sayı Piramidi, Kim Nerede?) ve şu düzeltmeler:
 
 - Ayna Görüntüsü'nün Kolay seviyesi her turda tek şekil gösteriyordu.
 - Yatay tablette bazı oyunların cevapları ekrana sığmıyordu.
 - Rekorlar oyun kartlarında görünür, Parça Birleştirme'nin Orta ve Zor seviyeleri kısaldı, oyun içindeki logo Oyun Gezegeni'ne döner.
 
-**Şu an birleşmez.** `main` ilerlediği için `index.html` çakışıyor, başka dosyada çakışma yok. Çözüm: `main`'deki yeni `index.html` olduğu gibi alınır, içindeki "35 OYUN" yazısı "38 OYUN" yapılır.
-
 Denenmeyenler: sesler, gerçek tablet veya telefon, Parça Birleştirme'de parmakla sürükleme.
 
 ## Sinan'dan beklenen kararlar
 
-1. PR 2 yayına alınsın mı?
+1. `main`'deki yenilikler yayına alınsın, yani `gh-pages` ilerletilsin mi?
 2. Aşağıdaki yarım kalmış önizleme sayfası silinsin mi?
 3. İsteğe bağlı: üç yeni oyunun Blender ile çizilen kapakları Canva görselleriyle değişsin mi? Canva'da üretilen dört görsel Sinan'ın Canva hesabında duruyor ve kullanılmadı. Claude'un çalışma ortamı Canva'nın indirme adreslerini (`media.canva.com`, `export-download.canva.com`) engellediği için indirilemedi.
 
@@ -64,7 +65,7 @@ node docs/devir/oyunlari-dene.cjs
 ```
 
 - İlk ikisi tek tek çalıştırılır; `node --test tests/` hata verir.
-- Üçüncüsü Playwright ister ve bütün oyunları üç seviyede sonuna kadar oynar. 24 Aralık'ta `main`'de 105/105, PR 2'de 114/114 tamamlandı.
+- Üçüncüsü Playwright ister ve bütün oyunları üç seviyede sonuna kadar oynar. 25 Aralık'ta 114/114 tamamlandı.
 - Depoda otomatik kontrol (CI) yoktur.
 
 ## Yayın
@@ -87,13 +88,13 @@ Ortak dosyalar: `ortak.js` (simge, ses, tarayıcıda kayıt), `seviye.js` (seviy
 - `docs/devir/oyunlari-dene.cjs`: bütün oyunları oynayan deneme.
 - `docs/devir/kapak-sahnesi.py`: üç yeni kapağın Blender sahnesi. Yeni kapaklar için başlangıç noktasıdır.
 
-Claude projesindeki deneme zip'i ve önizleme klasörü PR 2 dalından üretildiği için taşınmadı.
+Claude projesindeki deneme zip'i ve önizleme klasörü bu depodaki dosyalardan üretildiği için taşınmadı.
 
 ## claude.ai sayfaları
 
-Bu projede yayınlanan tek sayfa: [Oyun Gezegeni önizleme](https://claude.ai/artifact/69yziqJdJNGxqiyQr9uBPE). Yalnız eski hesabın sahibi açabilir. Oyunların çoğu içinde yoktur, yerine PR 2 dalı kullanılmalıdır.
+Bu projede yayınlanan tek sayfa: [Oyun Gezegeni önizleme](https://claude.ai/artifact/69yziqJdJNGxqiyQr9uBPE). Yalnız eski hesabın sahibi açabilir. Oyunların çoğu içinde yoktur, yerine `main` kullanılmalıdır.
 
 ## Sıradaki işler
 
-1. Sinan onaylarsa PR 2'deki çakışmayı çözmek, testleri çalıştırmak, birleştirmek ve `gh-pages`'i ilerletmek.
+1. Sinan onaylarsa `gh-pages`'i `main` ile aynı commit'e ilerletmek ve canlı siteyi kontrol etmek.
 2. Üç yeni oyunu gerçek bir tablette sesli denemek.
